@@ -1,5 +1,6 @@
-package com.github.kurkov.ollamachatairag;
+package com.github.kurkov.ollamachatairag.controller;
 
+import com.github.kurkov.ollamachatairag.service.AiService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;

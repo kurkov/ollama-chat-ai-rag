@@ -1,4 +1,4 @@
-package com.github.kurkov.ollamachatairag;
+package com.github.kurkov.ollamachatairag.repository;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;

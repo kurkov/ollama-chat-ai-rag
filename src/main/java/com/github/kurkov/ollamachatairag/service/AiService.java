@@ -1,4 +1,4 @@
-package com.github.kurkov.ollamachatairag;
+package com.github.kurkov.ollamachatairag.service;
 
 import reactor.core.publisher.Flux;
 

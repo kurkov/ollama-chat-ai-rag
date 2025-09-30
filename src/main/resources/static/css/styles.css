@@ -1,0 +1,143 @@
+:root {
+    --primary: #4a6fa5;
+    --bg: #f8f9fa;
+    --message-bg: #e9ecef;
+    --user-message-bg: #4a6fa5;
+    --text: #333;
+    --text-light: #fff;
+    --border-radius: 8px;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --input-height: 44px;
+    --spacing: 1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    background: white;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+}
+
+.chat-header {
+    background: var(--primary);
+    color: var(--text-light);
+    padding: var(--spacing);
+    text-align: center;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing);
+    padding-bottom: calc(var(--input-height) + (var(--spacing) * 2));
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.message {
+    max-width: 85%;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: var(--user-message-bg);
+    color: var(--text-light);
+    border-bottom-right-radius: 2px;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background: var(--message-bg);
+    border-bottom-left-radius: 2px;
+}
+
+.chat-input-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: var(--spacing);
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+#user-input {
+    flex: 1;
+    min-height: var(--input-height);
+    max-height: 200px;
+    border: 1px solid #ddd;
+    border-radius: 24px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#user-input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: var(--input-height);
+    height: var(--input-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}

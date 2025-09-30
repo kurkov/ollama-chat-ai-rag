@@ -41,7 +41,7 @@ public class DocumentService implements CommandLineRunner {
         TikaDocumentReader reader = new TikaDocumentReader(resource);
         List<Document> documents = reader.get();
 
-        TextSplitter textSplitter = new TokenTextSplitter();
+        TextSplitter textSplitter = new TokenTextSplitter(500, 200, 5, 1000, true);
         List<Document> chunks = textSplitter.apply(documents);
 
         vectorStore.accept(chunks);

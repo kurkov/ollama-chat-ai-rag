@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: ollama-chat-ai-rag
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2:1b
+      embedding:
+        model: nomic-embed-text
+
+    vectorstore:
+      pgvector:
+        dimensions: 768  # should match embedding model (nomic-embed-text)
+        initialize-schema: true # automatically creates required database tables for vector storage on startup

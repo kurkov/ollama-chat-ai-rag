@@ -22,8 +22,8 @@ public class DocumentService implements CommandLineRunner {
     private final VectorStore vectorStore;
     private final VectorStoreRepository vectorStoreRepository;
 
-    @Value("classpath:/files/Document.pdf")
-    private Resource resource;
+    @Value("classpath:/files/*")
+    private Resource[] resources;
 
     public DocumentService(VectorStore vectorStore, VectorStoreRepository vectorStoreRepository) {
         this.vectorStore = vectorStore;
@@ -32,19 +32,26 @@ public class DocumentService implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        String filename = resource.getFilename();
-
-        if (vectorStoreRepository.containsDocument(filename)) {
-            log.info("Document already exists in database");
-            return;
-        }
-
-        TikaDocumentReader reader = new TikaDocumentReader(resource);
-        List<Document> documents = reader.get();
-
         TextSplitter textSplitter = new TokenTextSplitter(500, 200, 5, 1000, true);
-        List<Document> chunks = textSplitter.apply(documents);
 
-        vectorStore.accept(chunks);
+        for (Resource resource : resources) {
+            String filename = resource.getFilename();
+
+            if (vectorStoreRepository.containsDocument(filename)) {
+                log.info("Document '{}' already exists in database", filename);
+                continue;
+            }
+
+            log.info("Processing document: {}", filename);
+            try {
+                TikaDocumentReader reader = new TikaDocumentReader(resource);
+                List<Document> documents = reader.get();
+                List<Document> chunks = textSplitter.apply(documents);
+                vectorStore.accept(chunks);
+                log.info("Successfully processed and stored document: {}", filename);
+            } catch (Exception e) {
+                log.error("Error processing document: " + filename, e);
+            }
+        }
     }
 }
